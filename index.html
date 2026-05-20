@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TERRIFY — Your Money's Carbon Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <!-- Ambient background -->
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <canvas id="particle-canvas"></canvas>
+  </div>
+
+  <!-- Cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo">
+      <span class="logo-mark">◈</span>
+      <span class="logo-text">TERRIFY</span>
+      <span class="logo-tag">beta</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+      <button class="nav-btn" data-view="transactions">Transactions</button>
+      <button class="nav-btn" data-view="scanner">AI Scanner</button>
+      <button class="nav-btn" data-view="planet">My Planet</button>
+    </div>
+    <div class="nav-right">
+      <div class="eco-score-pill">
+        <span class="pill-label">ECO SCORE</span>
+        <span class="pill-value" id="nav-eco-score">74</span>
+        <div class="pill-bar"><div class="pill-fill" style="width:74%"></div></div>
+      </div>
+      <div class="avatar">🌿</div>
+    </div>
+  </nav>
+
+  <!-- VIEWS -->
+  <main class="main-content">
+
+    <!-- ═══════════════ DASHBOARD VIEW ═══════════════ -->
+    <section class="view active" id="view-dashboard">
+      <div class="dashboard-grid">
+
+        <!-- Hero card -->
+        <div class="card card-hero">
+          <div class="card-noise"></div>
+          <div class="hero-top">
+            <div class="hero-label">THIS MONTH'S IMPACT</div>
+            <div class="hero-date">May 2026</div>
+          </div>
+          <div class="hero-co2">
+            <span class="co2-number" id="hero-co2">142</span>
+            <span class="co2-unit">kg CO₂</span>
+          </div>
+          <div class="hero-compare">
+            <span class="compare-arrow down">↓</span>
+            <span>23% less than last month</span>
+          </div>
+          <div class="hero-earth-visual">
+            <div class="earth-ring ring-1"></div>
+            <div class="earth-ring ring-2"></div>
+            <div class="earth-ring ring-3"></div>
+            <div class="earth-core">🌍</div>
+          </div>
+        </div>
+
+        <!-- Spending breakdown -->
+        <div class="card card-breakdown">
+          <div class="card-header">
+            <span class="card-title">SPENDING BIOME</span>
+            <span class="card-sub">by category</span>
+          </div>
+          <div class="biome-chart" id="biome-chart">
+            <!-- rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Carbon budget -->
+        <div class="card card-budget">
+          <div class="card-header">
+            <span class="card-title">CARBON BUDGET</span>
+            <span class="card-sub">monthly target: 120kg</span>
+          </div>
+          <div class="budget-ring-wrap">
+            <svg class="budget-ring" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" class="ring-bg" />
+              <circle cx="60" cy="60" r="50" class="ring-progress" id="budget-ring-progress" />
+            </svg>
+            <div class="budget-center">
+              <span class="budget-used" id="budget-used">142</span>
+              <span class="budget-label">of 120kg</span>
+            </div>
+          </div>
+          <div class="budget-msg warn">⚡ 18% over budget — let's fix that</div>
+        </div>
+
+        <!-- Recent transactions -->
+        <div class="card card-recent">
+          <div class="card-header">
+            <span class="card-title">LATEST FOOTPRINTS</span>
+            <button class="see-all-btn" data-view="transactions">see all →</button>
+          </div>
+          <div class="txn-list" id="recent-txns">
+            <!-- rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Streak & Badges -->
+        <div class="card card-streak">
+          <div class="card-header">
+            <span class="card-title">ECO STREAK</span>
+          </div>
+          <div class="streak-count">
+            <span class="streak-num">12</span>
+            <span class="streak-label">days under budget</span>
+          </div>
+          <div class="badge-row">
+            <div class="badge earned" title="Plant-based week">🥦</div>
+            <div class="badge earned" title="No-fly month">✈️</div>
+            <div class="badge earned" title="EV user">⚡</div>
+            <div class="badge locked" title="Carbon neutral month">🌿</div>
+            <div class="badge locked" title="Zero waste week">♻️</div>
+          </div>
+        </div>
+
+        <!-- AI tip -->
+        <div class="card card-tip">
+          <div class="tip-glow"></div>
+          <div class="tip-header">
+            <span class="tip-icon">✦</span>
+            <span class="tip-label">AI INSIGHT</span>
+          </div>
+          <div class="tip-text" id="tip-text">
+            Your Uber Eats habit generates <strong>3.2×</strong> more CO₂ than cooking at home. Swapping 3 orders/week saves ~18kg CO₂ monthly — equivalent to planting 2 trees. 🌳
+          </div>
+          <button class="tip-action">Show alternatives →</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════ TRANSACTIONS VIEW ═══════════════ -->
+    <section class="view" id="view-transactions">
+      <div class="txn-page">
+        <div class="page-header">
+          <h1 class="page-title">FOOTPRINT<br/><em>LEDGER</em></h1>
+          <div class="filter-row">
+            <button class="filter-chip active">All</button>
+            <button class="filter-chip">🔴 High Impact</button>
+            <button class="filter-chip">🟡 Mid</button>
+            <button class="filter-chip">🟢 Low Impact</button>
+            <button class="filter-chip">✦ Has Swap</button>
+          </div>
+        </div>
+        <div class="txn-full-list" id="txn-full-list">
+          <!-- rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ AI SCANNER VIEW ═══════════════ -->
+    <section class="view" id="view-scanner">
+      <div class="scanner-page">
+        <div class="scanner-left">
+          <div class="scanner-header">
+            <div class="scanner-icon">◈</div>
+            <h2 class="scanner-title">ECO<br/>SCANNER</h2>
+            <p class="scanner-sub">Type any purchase or paste a receipt. Our AI tells you the carbon cost + greener swaps instantly.</p>
+          </div>
+          <div class="scanner-input-wrap">
+            <textarea
+              class="scanner-textarea"
+              id="scanner-input"
+              placeholder="e.g. 'Bought a H&M hoodie for €45' or 'Flew London to NYC' or 'Grocery run at Lidl €67'..."
+              rows="4"
+            ></textarea>
+            <button class="scan-btn" id="scan-btn">
+              <span class="scan-btn-text">ANALYZE IMPACT</span>
+              <span class="scan-btn-icon">◈</span>
+            </button>
+          </div>
+          <div class="scanner-examples">
+            <span class="ex-label">Try:</span>
+            <button class="ex-chip" data-text="Bought new iPhone 15 Pro €1199">📱 New iPhone</button>
+            <button class="ex-chip" data-text="Weekly groceries at organic market €85">🥦 Organic groceries</button>
+            <button class="ex-chip" data-text="Flight from Milan to New York business class">✈️ Long-haul flight</button>
+            <button class="ex-chip" data-text="Netflix subscription €15.99/month">📺 Streaming sub</button>
+          </div>
+        </div>
+        <div class="scanner-right">
+          <div class="scan-result" id="scan-result">
+            <div class="scan-empty">
+              <div class="scan-empty-icon">◈</div>
+              <p>Your eco analysis will appear here</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ MY PLANET VIEW ═══════════════ -->
+    <section class="view" id="view-planet">
+      <div class="planet-page">
+        <div class="planet-header">
+          <h1 class="planet-title">MY<br/><em>PLANET</em></h1>
+          <p class="planet-sub">Every purchase reshapes your personal Earth. Here's what your spending has built — or burned.</p>
+        </div>
+        <div class="planet-grid">
+          <div class="planet-visual-wrap">
+            <div class="planet-sphere" id="planet-sphere">
+              <div class="planet-layer layer-ocean"></div>
+              <div class="planet-layer layer-land" id="planet-land"></div>
+              <div class="planet-layer layer-forest" id="planet-forest"></div>
+              <div class="planet-layer layer-smog" id="planet-smog"></div>
+              <div class="planet-glow"></div>
+            </div>
+            <div class="planet-health">
+              <span class="health-score" id="planet-health-score">74</span>
+              <span class="health-label">PLANET HEALTH</span>
+            </div>
+          </div>
+          <div class="planet-stats">
+            <div class="p-stat">
+              <div class="p-stat-icon">🌳</div>
+              <div class="p-stat-val" id="trees-equiv">8.2</div>
+              <div class="p-stat-label">trees needed to offset your month</div>
+            </div>
+            <div class="p-stat">
+              <div class="p-stat-icon">🚗</div>
+              <div class="p-stat-val" id="km-equiv">712</div>
+              <div class="p-stat-label">km driven equivalent</div>
+            </div>
+            <div class="p-stat">
+              <div class="p-stat-icon">💧</div>
+              <div class="p-stat-val" id="water-equiv">4,200</div>
+              <div class="p-stat-label">liters of water footprint</div>
+            </div>
+            <div class="p-stat highlight">
+              <div class="p-stat-icon">📈</div>
+              <div class="p-stat-val positive">+23%</div>
+              <div class="p-stat-label">improvement vs last month</div>
+            </div>
+          </div>
+          <div class="planet-timeline">
+            <div class="pt-header">YOUR ECO JOURNEY</div>
+            <div class="pt-list" id="pt-list">
+              <!-- rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- KILLER FEATURE: Live Carbon Ticker -->
+  <div class="carbon-ticker" id="carbon-ticker">
+    <div class="ticker-label">LIVE GLOBAL CO₂</div>
+    <div class="ticker-value" id="ticker-value">421.3 ppm</div>
+    <div class="ticker-pulse"></div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/scanner.js"></script>
+  <script src="js/particles.js"></script>
+</body>
+</html>
